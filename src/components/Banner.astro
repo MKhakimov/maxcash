@@ -1,0 +1,51 @@
+---
+import { Image } from 'astro:assets';
+
+type Props = {
+    imgSrc?: string;
+    imgImport?: ImageMetadata;
+    imgHeight?: string;
+    imgWidth?: string;
+    imgFit?: string;
+    imgPosition?: [number, number];
+    alt?: string;
+};
+
+const {
+    imgSrc,
+    imgHeight = 'auto',
+    imgWidth = 'auto',
+    imgFit = 'cover',
+    imgPosition = [50, 50],
+    alt = '',
+    imgImport
+} = Astro.props;
+---
+
+<div class:list={['root']} style={{
+    '--img-height': imgHeight,
+    '--img-width': imgWidth,
+    '--img-fit': imgFit,
+    '--img-pos': imgPosition.map(p => p + '%').join(' ')
+}}>
+    <div class="image-wrapper">
+        {imgImport && <Image class="image" src={imgImport} alt={alt} />}
+        {imgSrc && <img loading="lazy"  class="image" src={imgSrc} alt={alt} />}
+    </div>
+    <slot /> 
+</div>
+
+<style>
+    .root {
+    }
+    .image {
+        height: var(--img-height);
+        width: var(--img-width);
+        object-fit: var(--img-fit);
+        object-position: var(--img-pos);
+    }
+
+    .image-wrapper {
+        overflow: hidden;
+    }
+</style>

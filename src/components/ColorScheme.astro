@@ -1,0 +1,42 @@
+---
+type Props = {
+    scheme?: 'default' | 'alt' | 'invert',
+    withBg?: boolean,
+    withText?: boolean
+};
+
+const { scheme, withBg, withText } = Astro.props;
+
+---
+<div class:list={['root', `scheme--${scheme}`, withBg && 'with--bg', withText && 'with--text']}>
+    <slot />
+</div>
+
+<style>
+    .root:is(.with--bg) {
+        background: var(--color-bg);
+    }
+
+    .root:is(.with--text) {
+        color: var(--color-text);
+    }
+
+    .scheme--default,
+    .scheme-alt {
+        --color-bg: var(--color-light);
+		--color-fg: var(--color-white);
+		--color-text: var(--color-dark-light);
+        color: var(--color-dark);
+    }
+
+    .scheme--alt {
+        --color-bg: var(--color-white);
+    }
+
+    .scheme--invert {
+        color: var(--color-white);
+        --color-bg: var(--color-dark);
+		--color-fg: var(--color-dark-light);
+		--color-text: var(--color-white);
+    }
+</style>

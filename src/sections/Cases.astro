@@ -1,0 +1,170 @@
+---
+import Heading from "@components/Heading.astro";
+import Collapse from "@components/Collapse.astro";
+import SectionHeading from "@components/SectionHeading.astro";
+import { Image } from 'astro:assets';
+import { CASES } from "@/content/cases";
+---
+
+<section class="root anchor" id="cases">
+    <SectionHeading subheading="Case studies">
+        Not just analytics — a <span class="accent">lifeline</span> for your business
+    </SectionHeading>
+    <div class="cases">
+        {CASES.map((item, i) => (
+            <Collapse>
+                <div slot="heading" class="head">
+                    <span class="accent case">Case {i + 1}</span>
+                    <div class="head-inner">
+                        <Image loading="lazy" class="head-image" src={item.image} alt="" widths={[300, 600]} sizes="9rem" />
+                        <Heading size="h4">{item.title}</Heading>
+                    </div>
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                </div>
+                <div slot="content" class="aside">
+                    <div>
+                        <Heading accent size="h4">Background</Heading>
+                        {item.background.map((text) => <p>{text}</p>)}
+                    </div>
+                    <div>
+                        <Heading accent size="h4">Challenge</Heading>
+                        <p>{item.task}</p>
+                        <br>
+                        <Heading accent size="h4">What we did</Heading>
+                        <ul>
+                            {item.actions.map((text) => <li>{text}</li>)}
+                        </ul>
+                        <br>
+                        <Heading accent size="h4">Result</Heading>
+                        <ul>
+                            {item.results.map((text) => <li>{text}</li>)}
+                        </ul>
+                    </div>
+                </div>
+            </Collapse>
+        ))}
+    </div>
+</section>
+
+<style>
+
+    .cases {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+    }
+
+    .cases :global(details[open] .icon) {
+        transform: rotate(180deg);
+    }
+
+    .case {
+        color: var(--color-accent-dim);
+    }
+    .aside {
+        display: grid;
+        grid-template-columns: 50% 50%;
+
+        background: var(--color-accent-light) !important;
+    }
+    @media (width <= 991px) {
+        .aside {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .head {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        box-shadow: var(--box-shadow);
+        padding: .6rem 2rem;
+    }
+
+    .icon {
+        transition: transform 0.25s ease;
+        background-color: var(--color-accent-light);
+        border-radius: 10rem;
+        color: var(--color-accent);
+        height: 2.5rem;
+        width: 2.5rem;
+        margin-left: .5rem;
+        flex-shrink: 0;
+    }
+
+    .head, .aside {
+        background-color: white;
+        border-radius: 2rem;
+    }
+
+    .aside {
+        margin-top: 1rem;
+        padding: 4rem;
+        gap: 2rem;
+        li {
+            list-style-position: inside;
+        }
+        p {
+            margin-top: 1rem;
+            margin-bottom: 0;
+        }
+        ul {
+            margin-top: 0.5rem;
+        }
+    }
+
+    .head-inner {
+        width: fit-content;
+        align-items: center;
+        display: flex;
+        flex-direction: row;
+        gap: 2rem;
+        margin-left: 10%;
+        margin-right: auto;
+    }
+    .head-image {
+        flex-shrink: 0;
+        width: 9rem;
+        height: 6rem;
+        border-radius: 0.75rem;
+        object-fit: cover;
+    }
+
+    @media (max-width: 1200px) {
+        .aside {
+            padding: 3rem;
+        }
+        .case {
+            display: none;
+        }
+        .head-inner {
+            gap: 1rem;
+            margin-left: 0;
+        }
+        .icon {
+            height: 1.2rem;
+            width: 1.2rem;
+        }
+    }
+    @media (max-width: 800px) {
+        .case {
+            display: none;
+        }
+        .head-inner {
+            margin-left: 0;
+            font-size: 1rem;
+        }
+        .head-image {
+            width: 6rem;
+            height: 4rem;
+        }
+        .aside {
+            padding: 2rem;
+        }
+        .icon {
+            height: 1.2rem;
+            width: 1.2rem;
+            background: none;
+        }
+    }
+</style>

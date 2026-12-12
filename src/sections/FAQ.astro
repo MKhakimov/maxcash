@@ -1,0 +1,142 @@
+---
+import FAQData from "@/content/faq";
+import Heading from "@components/Heading.astro";
+import Collapse from "@components/Collapse.astro";
+import SectionHeading from "@components/SectionHeading.astro";
+---
+
+<section class="root" id="faq">
+    <SectionHeading subheading="FAQ">
+        Answers to your <span class="accent">questions</span>
+    </SectionHeading>
+    <div class="cases">
+        {FAQData.map(item => (
+            <div class="item">
+                <Collapse>
+                    <div slot="heading" class="head">
+                        <Heading color="var(--color-text)" size="h5" invert>{item.title}</Heading>
+                        <svg
+                            class="icon"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            ><line x1="12" y1="5" x2="12" y2="19"></line><line
+                                x1="5"
+                                y1="12"
+                                x2="19"
+                                y2="12"></line>
+                        </svg>
+                    </div>
+                    <div slot="content" class="content">
+                        <div class="answer" set:html={item.content}></div>
+                    </div>
+                </Collapse>
+            </div>
+        ))}
+    </div>
+</section>
+
+
+<style>
+    .accent {
+        color: var(--color-accent);
+    }
+    .cases {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+    }
+    .item {
+
+    }
+    .head {
+        width: 100%;
+        display: flex;
+        gap: 3rem;
+        align-items: center;
+        justify-content: space-between;
+        box-shadow: var(--box-shadow);
+        padding: 1rem 2rem;
+        border-radius: 1rem;
+        h3 {
+            padding: 0;
+            margin: 0;
+        }
+    }
+    .content {
+        background: var(--color-accent-light);
+        color: var(--color-text);
+        padding: 1rem 2rem;
+        margin-top: 1rem;
+        border-radius: 1rem;
+        opacity: .9;
+    }
+    .icon {
+        height: 3rem;
+        width: 3rem;
+        flex-shrink: 0;
+        stroke-width: 1;
+        color: var(--color-accent);
+        background: var(--color-accent-light);
+        padding: .5rem;
+        border-radius: 50%;
+        transition: transform 0.25s ease;
+    }
+
+    @media (max-width: 1000px) {
+        .cases {
+            grid-template-columns: 1fr;
+        }
+        .icon {
+            height: 2rem;
+            width: 2rem;
+        }
+    }
+
+    .item:has(details[open]) .icon {
+        transform: rotate(45deg);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .icon {
+            transition: none;
+        }
+    }
+
+    .answer {
+        font-size: var(--text-md);
+        line-height: 1.5;
+        font-weight: 300;
+
+        p {
+            margin: 0 0 0.75rem;
+            font-size: inherit;
+        }
+
+        p:last-child {
+            margin-bottom: 0;
+        }
+
+        ul,
+        ol {
+            margin: 0.5rem 0 0.75rem;
+            padding-left: 1.5rem;
+        }
+
+        li {
+            font-size: inherit;
+        }
+
+        li + li {
+            margin-top: 0.35rem;
+        }
+
+        strong {
+            font-weight: 600;
+        }
+    }
+</style>

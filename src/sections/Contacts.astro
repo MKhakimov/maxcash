@@ -1,0 +1,112 @@
+---
+import SectionHeading from "@components/SectionHeading.astro";
+import Icon, { type IconName } from "@components/Icon.astro";
+import { CONTACTS } from "@/consts";
+
+type ContactItem = {
+    icon: IconName;
+    value: string;
+    label: string;
+    href?: string;
+};
+
+const items: ContactItem[] = [
+    { icon: 'mail', value: CONTACTS.email, label: 'Email', href: `mailto:${CONTACTS.email}` },
+    { icon: 'phone', value: CONTACTS.phone, label: 'Sales', href: CONTACTS.phoneHref },
+    { icon: 'chat', value: 'In-app chat', label: 'Support, 24/7' },
+    { icon: 'pin', value: 'Remote-first', label: 'Team across Europe' },
+];
+---
+
+<section class="root anchor" id="contacts">
+    <SectionHeading subheading="Contacts">
+        Get in touch
+    </SectionHeading>
+    <ul class="badges" role="list">
+        {items.map(({ icon, value, label, href }) => {
+            const Tag = href ? 'a' : 'div';
+            return (
+                <li>
+                    <Tag class="badge" href={href}>
+                        <Icon name={icon} class="icon" />
+                        <span class="text">
+                            <span class="value">{value}</span>
+                            <span class="dimmed">{label}</span>
+                        </span>
+                    </Tag>
+                </li>
+            );
+        })}
+    </ul>
+</section>
+
+<style>
+    .root {
+        border-radius: 2rem;
+    }
+    .badges {
+        list-style: none;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.5rem;
+    }
+    .badge {
+        list-style: none;
+        color: inherit;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        background: var(--color-bg);
+        filter: drop-shadow(0 2px 5px rgba(var(--black), 10%));
+        border-radius: 10rem;
+        padding: 0.6rem;
+    }
+    .text {
+        display: flex;
+        flex-direction: column;
+        margin-left: .6rem;
+        line-height: 1.2;
+    }
+    .icon {
+        flex-grow: 0;
+        flex-shrink: 0;
+        height: 3.5rem;
+        width: 3.5rem;
+        color: white;
+        background-color: var(--color-accent);
+        border-radius: 99rem;
+        padding: 0.5rem;
+    }
+    .dimmed {
+        font-size: 1rem;
+        color: var(--color-text-light);
+    }
+
+    a.badge:hover .icon,
+    a.badge:focus-visible .icon {
+        background-color: var(--color-accent-dim);
+    }
+
+    a.badge:focus-visible {
+        outline: 2px solid var(--color-accent);
+        outline-offset: 3px;
+    }
+
+    @media (max-width: 1450px) {
+        .badges {
+            grid-template-columns: 1fr 1fr;
+        }
+        .icon {
+            height: 2.4rem;
+            width: 2.4rem;
+        }
+    }
+    @media (max-width: 1000px) {
+        .root {
+            padding: 1.2rem 1.1rem;
+        }
+        .badges {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>

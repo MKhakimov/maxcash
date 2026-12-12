@@ -1,0 +1,201 @@
+---
+import TabsData from "@/content/tabbs";
+import Heading from "@components/Heading.astro";
+import Text from "@components/Text.astro";
+import Button from "@components/Button.astro";
+import Banner from "@components/Banner.astro";
+import AsideContent from "@components/AsideContent.astro";
+import SectionHeading from "@components/SectionHeading.astro";
+---
+
+<section class="root anchor" id="features">
+    <SectionHeading subheading="Features">
+        From numbers to decisions —<br>all your <span class="accent">analytics</span> in one place
+    </SectionHeading>
+    <div class="inner" data-tabs>
+        <div class="buttons" role="tablist" aria-label="Product features" aria-orientation="vertical">
+            {TabsData.map(({ tab }, i) => (
+                <button
+                    class:list={["button", { active: i === 0 }]}
+                    type="button"
+                    role="tab"
+                    id={`feature-tab-${i}`}
+                    aria-controls={`feature-panel-${i}`}
+                    aria-selected={i === 0 ? "true" : "false"}
+                    tabindex={i === 0 ? 0 : -1}
+                >
+                    {tab}
+                </button>
+            ))}
+        </div>
+        <div class="content">
+            {TabsData.map((tab, i) => (
+                <div
+                    class="tab-view"
+                    role="tabpanel"
+                    id={`feature-panel-${i}`}
+                    aria-labelledby={`feature-tab-${i}`}
+                    hidden={i !== 0}
+                >
+                    <AsideContent asideWidth={40}>
+                        <div class="tab-content" slot="content">
+                            <div class="tab-content-text">
+                                <Heading invert size="h3">{tab.header}</Heading>
+                                <Text size="xl">
+                                    <span set:html={tab.content} />
+                                </Text>
+                            </div>
+                            <Button href="#contact" variant="primary">
+                                Get access
+                            </Button>
+                        </div>
+                        <div class="image-wrapper" slot="aside">
+                            <Banner imgImport={tab.image} alt={tab.imageAlt} imgHeight="60vh" />
+                        </div>
+                    </AsideContent>
+                </div>
+            ))}
+        </div>
+    </div>
+</section>
+
+<style>
+    .inner {
+        display: grid;
+        grid-template-columns: auto 4fr;
+
+    }
+    .buttons {
+        display: flex;
+        flex-direction: column;
+        width: fit-content;
+        flex-shrink: 0;
+        height: 100%;
+        gap: .5rem;
+        overflow: auto;
+        background: var(--color-accent);
+        border-radius: 2rem 0 0 2rem;
+        border-right: 1px solid var(--color-accent-light);
+        padding: 2rem;
+    }
+    .button {
+        text-align: left;
+        text-wrap: nowrap;
+        font-size: inherit;
+        color: var(--color-accent-light);
+        opacity: 0.7;
+        cursor: pointer;
+        background: none;
+        margin: 0;
+        border: none;
+        border-bottom: 1px solid transparent;
+        padding: .2rem .3rem;
+        transition: all linear 0.3s;
+        &:focus-visible {
+            outline: 2px solid var(--color-accent-light);
+            outline-offset: 2px;
+        }
+        &:not(.active):hover {
+            opacity: 1;
+            border-color: var(--color-accent-light);
+        }
+        &.active {
+            border-color: var(--color-accent-light);
+            opacity: 1;
+        }
+    }
+
+    .tab-view {
+        background:
+            radial-gradient(
+                120% 100% at 100% 100%,
+                var(--color-accent-dim) 0%,
+                var(--color-accent) 60%
+            ),
+            linear-gradient(135deg, var(--color-accent-dim) 0%, var(--color-accent-dim) 45%, var(--color-accent-dim) 100%);
+
+        border-radius: 0rem 2rem 2rem 0rem;
+        padding: 2rem;
+        color: var(--color-bg);
+        height: 100%;
+    }
+    @media (max-width: 990px) {
+        .inner {
+            display: block;
+        }
+        .buttons {
+            flex-direction: row;
+            padding: 0;
+            margin-bottom: 1rem;
+            padding-bottom: .3rem;
+            width: 100%;
+            border-radius: 1rem;
+
+        }
+        .button {
+            margin: .5rem .1rem .2rem 1rem;
+        }
+        .tab-view {
+            padding: 1rem 1rem;
+            border-radius: 2rem;
+        }
+    }
+
+    .tab-content {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+    .tab-content :global(.button--primary) {
+        align-self: flex-start;
+        margin-top: 2rem;
+        color: var(--color-accent-dim);
+        background-color: var(--color-bg);
+    }
+
+    .tab-content :global(.button--primary:hover) {
+        background-color: var(--color-accent-light);
+    }
+
+    .image-wrapper {
+        overflow: hidden;
+        border-radius: 1rem;
+    }
+</style>
+
+<script>
+    document.querySelectorAll<HTMLElement>("[data-tabs]").forEach((root) => {
+        const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+        const panels = Array.from(root.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
+
+        const select = (index: number) => {
+            tabs.forEach((tab, i) => {
+                const isActive = i === index;
+                tab.classList.toggle("active", isActive);
+                tab.setAttribute("aria-selected", String(isActive));
+                tab.tabIndex = isActive ? 0 : -1;
+                panels[i].hidden = !isActive;
+            });
+        };
+
+        tabs.forEach((tab, i) => {
+            tab.addEventListener("click", () => select(i));
+            tab.addEventListener("keydown", (event) => {
+                const keys: Record<string, number> = {
+                    ArrowDown: 1,
+                    ArrowRight: 1,
+                    ArrowUp: -1,
+                    ArrowLeft: -1,
+                };
+                const step = keys[event.key];
+                if (step === undefined) return;
+
+                event.preventDefault();
+                const next = (i + step + tabs.length) % tabs.length;
+                select(next);
+                tabs[next].focus();
+            });
+        });
+    });
+</script>

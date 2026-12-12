@@ -1,0 +1,46 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = HTMLAttributes<'a'> & {invert?: boolean};
+
+const { href, invert, class: className, ...props } = Astro.props;
+const pathname = Astro.url.pathname.replace(import.meta.env.BASE_URL, '');
+const subpath = pathname.match(/[^\/]+/g);
+const isActive = href === pathname || href === '/' + (subpath?.[0] || '');
+---
+
+<a
+    href={href}
+    class:list={[
+        'link', invert ? 'invert': 'regular',
+        className,
+        { active: isActive },
+    ]}
+    {...props}
+>
+	<slot />
+</a>
+<style>
+	.link {
+        font-weight: 400;
+		display: inline-block;
+		text-decoration: none;
+        transition: color .3s;
+        margin-inline: .7rem;
+	}
+    .link.regular {
+        color: var(--color-accent-dim);
+        opacity: .7;
+    }
+    .link.invert {
+        color: rgb(220, 220, 220);
+    }
+	.link.active {
+	}
+    .link.regular:hover {
+        color: var(--color-accent);
+    }
+    .link.invert:hover {
+        color: rgb(255, 255, 255);
+    }
+</style>

@@ -1,0 +1,68 @@
+---
+import Text from '@components/Text.astro';
+import Heading from '@components/Heading.astro';
+import heroImg from '@assets/hero-laptop.webp';
+import { Image } from 'astro:assets';
+---
+
+<section class="root" aria-labelledby="hero-title">
+    <div class="caption">
+        <div class:list={['side', 'side-one']}>
+            <span class="heading">
+                <Heading as="h1" size="h2" id="hero-title" color="var(--color-accent-dim)">
+                    Financial analytics that speaks the language of profit
+                </Heading>
+            </span>
+        </div>
+        <div class:list={['side', 'side-two']}>
+            <Text size='lg'>Automated bookkeeping, real margins and cash flow forecasts for marketplace sellers. Know exactly what every product earns — every single day.</Text>
+        </div>
+    </div>
+    <Image class="image" src={heroImg} alt="Laptop showing a sales and profit analytics dashboard" loading={'eager'} />
+</section>
+
+<style>
+    .root {
+        margin: 0;
+        display: flex;
+        align-items: center;
+        background: linear-gradient(180deg,#F3F5F6 0%, #F3F5F6 63%, #e9ebec 100%);
+        padding-inline: 10rem;
+        padding-top: 5%;
+    }
+
+    .image {
+        flex-shrink: 0;
+        width: 40%;
+        height: auto;
+        margin-block: 5rem;
+        border-radius: 2rem;
+        object-fit: cover;
+        box-shadow: 0 20px 40px rgb(15 46 44 / 18%);
+    }
+
+    .caption {
+        flex: 1;
+        padding-right: 4rem;
+    }
+    @media (max-width: 1000px) {
+        .root {
+            padding-top: 7rem;
+            padding-inline: 2rem;
+            flex-direction: column;
+            text-align: center;
+            align-items: center;
+        }
+        .side-two {
+            width: 100%;
+        }
+        .caption {
+            padding-right: 0;
+        }
+        .image {
+            width: 100%;
+            margin-block: 2rem;
+            border-radius: 1.5rem;
+        }
+    }
+</style>

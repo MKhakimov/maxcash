@@ -1,0 +1,133 @@
+---
+import Layout from "@layouts/Layout.astro";
+import Heading from "@components/Heading.astro";
+import Logo from "@components/Logo.astro";
+import { CONTACTS, SITE_NAME } from "../consts";
+---
+
+<Layout title={`Privacy policy | ${SITE_NAME}`}>
+    <header class="policy-header">
+        <Logo />
+    </header>
+    <main class="policy">
+        <Heading as="h1" size="h1">Privacy policy</Heading>
+
+        <p class="note">
+            maxcash is a fictional product created as a portfolio project. This policy is a
+            sample text: the site does not collect, store or send any personal data, and all
+            forms work in demo mode.
+        </p>
+
+        <section>
+            <h2>1. Who we are</h2>
+            <p>
+                "maxcash", "we" and "us" refer to the operator of this website. This policy
+                explains what personal data we would process, why, and what rights you have.
+            </p>
+        </section>
+
+        <section>
+            <h2>2. Data we collect</h2>
+            <ul>
+                <li>Contact details you submit through forms: name, email and plan of interest.</li>
+                <li>Feedback and integration requests you choose to send us.</li>
+                <li>Technical data such as browser type and pages visited, in aggregated form.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>3. How we use it</h2>
+            <ul>
+                <li>To respond to your request and set up access to the product.</li>
+                <li>To improve the product based on your feedback.</li>
+                <li>To meet legal and accounting obligations.</li>
+            </ul>
+            <p>We never sell personal data or share it with third parties for marketing.</p>
+        </section>
+
+        <section>
+            <h2>4. Storage and security</h2>
+            <p>
+                Data is stored only as long as needed for the purposes above, encrypted in
+                transit and at rest, and accessible only to authorised staff.
+            </p>
+        </section>
+
+        <section>
+            <h2>5. Your rights</h2>
+            <p>
+                You can request access to, correction of or deletion of your personal data at
+                any time, and withdraw your consent to processing.
+            </p>
+        </section>
+
+        <section>
+            <h2>6. Contact</h2>
+            <p>
+                Questions about this policy can be sent to
+                <a href={`mailto:${CONTACTS.email}`}>{CONTACTS.email}</a>.
+            </p>
+        </section>
+
+        <a href="/" class="back">← Back to home</a>
+    </main>
+</Layout>
+
+<style>
+    .policy-header {
+        padding: 1rem 8%;
+        border-bottom: 1px solid var(--color-accent);
+    }
+
+    .note {
+        margin-top: 1.5rem;
+        padding: 1rem 1.25rem;
+        border-radius: 1rem;
+        background: var(--color-accent-light);
+        color: var(--color-accent-dim);
+    }
+
+    .back {
+        display: inline-block;
+        margin-top: 3rem;
+        text-decoration: none;
+    }
+
+    .policy {
+        width: min(100% - 2rem, 52rem);
+        margin-inline: auto;
+        padding-block: clamp(3rem, 8vw, 7rem);
+    }
+
+    .policy section {
+        margin: 2.5rem 0 0;
+    }
+
+    .policy h2 {
+        margin-bottom: 1rem;
+        font-size: clamp(1.25rem, 2vw, 1.6rem);
+        line-height: 1.3;
+    }
+
+    .policy p,
+    .policy li {
+        line-height: 1.7;
+    }
+
+    .policy p + p {
+        margin-top: 1rem;
+    }
+
+    .policy ul {
+        padding-left: 1.5rem;
+    }
+
+    .policy li + li {
+        margin-top: 0.5rem;
+    }
+
+    .policy a {
+        color: var(--color-accent);
+        text-underline-offset: 0.2em;
+    }
+</style>

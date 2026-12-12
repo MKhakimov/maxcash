@@ -1,0 +1,160 @@
+---
+import { getCollection, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+
+import Heading from '@components/Heading.astro';
+import Layout from '@layouts/Layout.astro';
+import Logo from '@components/Logo.astro';
+import { Image } from 'astro:assets';
+import { SITE_NAME } from '../../consts';
+
+export async function getStaticPaths() {
+    const posts = await getCollection(
+        'blog',
+        ({ data }) => !data.draft,
+    );
+
+    return posts.map((post) => ({
+        params: { slug: post.id },
+        props: { post },
+    }));
+}
+
+type Props = {
+    post: CollectionEntry<'blog'>;
+};
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+<Layout
+    title={`${post.data.title} | ${SITE_NAME}`}
+    description={post.data.description}
+    image={post.data.image.src}
+    type="article"
+>
+    <header class="header">
+        <a href="/" class="back-header" aria-label="Back to home page">
+            <svg
+                class="header-icon"
+                aria-hidden="true"
+                focusable="false"
+                xmlns="http://www.w3.org/2000/svg"
+                width="45"
+                height="45"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+            >
+                <path d="M19 12H6M12 5l-7 7 7 7"></path>
+            </svg>
+        </a>
+        <Logo />
+    </header>
+    <main class="container">
+        <Heading as="h1" accent size="h1">
+            {post.data.title}
+        </Heading>
+
+        <Image
+            class="cover"
+            src={post.data.image}
+            alt={post.data.imageAlt}
+            widths={[700, 1200, 1600]}
+            sizes="(max-width: 1200px) 100vw, 1200px"
+            loading="eager"
+        />
+
+        <div class="content">
+            <Content />
+        </div>
+        <a href="/" class="back-bottom">
+            <svg
+                aria-hidden="true"
+                class="bottom-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                ><path d="M19 12H6M12 5l-7 7 7 7"></path></svg
+            >
+            Back to home
+        </a>
+    </main>
+</Layout>
+
+<style>
+    .header {
+        width: 100%;
+        border-bottom: 1px solid var(--color-accent);
+        margin-bottom: 3rem;
+        padding-block: .7rem;
+        padding-inline: 8%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .container {
+        padding-inline: clamp(1rem, 8vw, 15%);
+    }
+    .cover {
+        width: 100%;
+        height: auto;
+        max-height: 28rem;
+        margin-top: 2rem;
+        border-radius: 1.5rem;
+        object-fit: cover;
+    }
+
+    @media (max-width: 600px) {
+        .header {
+            padding-inline: 1rem;
+        }
+
+        .content {
+            margin-top: 2rem;
+        }
+    }
+    .content {
+        margin-top: 3rem;
+        h3, h4, h5 {
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+    }
+    .back-bottom, .back-header {
+        display: flex;
+        align-items: center;
+        width: fit-content;
+        height: fit-content;
+    }
+    .back-header {
+        color: var(--color-accent);
+        opacity: .6;
+        height: fit-content;
+        &:hover {
+            opacity: 1;
+        }
+    }
+    .header-icon {
+        height: 2.5rem;
+        width: 2.5rem;
+    }
+    .back-bottom {
+        gap: .3rem;
+        text-decoration: none;
+        margin-inline: auto;
+        margin-block: 5rem;
+        color: var(--color-accent);
+    }
+    .bottom-icon {
+        height: 1.5rem;
+        width: 1.5rem;
+    }
+</style>

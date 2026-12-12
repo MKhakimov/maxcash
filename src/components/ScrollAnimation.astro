@@ -1,0 +1,136 @@
+---
+type Props = {
+    animation?: 'blur-in' | 'move-up' | 'move-down' | 'scale-up' | 'clip' | 'clip-in' | 'clip-out';
+    stagger?: number;
+    origin?: string;
+    enabled?: boolean;
+};
+
+const {
+    animation = 'blur-in',
+    stagger = 0,
+    origin = 'center center',
+    enabled = true,
+} = Astro.props;
+---
+
+<div
+    class:list={['root', enabled && `animation--${animation}`]}
+    style={{ '--stagger': stagger, '--origin': origin }}
+>
+    <slot />
+</div>
+
+<style>
+    @keyframes blur-in {
+        0% {
+            color: transparent;
+            transform: scale(1.5) translateY(-50px);
+        }
+        100% {
+            color: currentColor;
+            transform: scale(1) translateY(0);
+        }
+    }
+
+    @keyframes move-up {
+        0% {
+            transform: translateY(100px);
+        }
+        100% {
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes move-down {
+        0% {
+            transform: translateY(-100px);
+        }
+        100% {
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes scale-up {
+        0% {
+            filter: grayscale(1);
+            transform: scaleY(1.5) translateY(150px)
+        }
+
+        100% {
+            filter: grayscale(0);
+            transform: scaleY(1) translateY(0);
+        }
+    }
+
+    @keyframes clip-in {
+        from {
+            filter: grayscale(1);
+            clip-path: inset(var(--h-spacing) var(--v-spacing) var(--h-spacing) var(--v-spacing));
+        }
+
+        to {
+            filter: grayscale(0);
+            clip-path: inset(0% 0% 0% 0%);
+        }
+    }
+
+    @keyframes clip-out {
+        from {
+            filter: grayscale(0);
+            clip-path: inset(0% 0% 0% 0%);
+        }
+
+        to {
+            filter: grayscale(1);
+            clip-path: inset(var(--h-spacing) var(--v-spacing) var(--h-spacing) var(--v-spacing));
+        }
+    }
+
+    .root {
+        --stagger: 0;
+        transform-origin: var(--origin);
+    }
+
+    .root:is(.animation--blur-in) {
+        animation: blur-in linear both;
+        animation-timeline: view();
+        animation-range: entry 10vh cover min(50%, 50vh), entry 15vh cover min(60%, 60vh);
+    }
+
+    .root:is(.animation--move-up) {
+        animation: move-up linear both;
+        animation-timeline: view();
+        animation-range: entry 20% cover 50%;
+    }
+
+    .root:is(.animation--move-down) {
+        animation: move-down linear both;
+        animation-timeline: view();
+        animation-range: entry 30vh cover min(50%, 50vh);
+    }
+
+    .root:is(.animation--scale-up) {
+        animation: scale-up linear both;
+        animation-timeline: view();
+        animation-range: entry calc(10vh + var(--stagger) * 70px) cover calc(min(60%, 60vh) - var(--stagger) * -70px);
+    }
+
+    .root:is(.animation--clip) {
+        animation: clip-in linear forwards, clip-out linear forwards;
+        animation-timeline: view();
+        animation-range: entry, exit;
+    }
+
+    .root:is(.animation--clip-in) {
+        animation: clip-in linear forwards;
+        animation-timeline: view();
+        animation-range: entry;
+    }
+
+    .root:is(.animation--clip-out) {
+        animation: clip-out linear forwards;
+        animation-timeline: view();
+        animation-range: exit;
+    }
+</style>

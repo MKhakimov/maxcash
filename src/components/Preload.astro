@@ -1,0 +1,56 @@
+---
+import ColorScheme from "./ColorScheme.astro"
+---
+
+<ColorScheme scheme="invert">
+    <div id="preload" class="preload"></div>
+</ColorScheme>
+
+<style>
+    .preload {
+        --backdrop-opacity: .8;
+        --spinner-size: 150px;
+        --spinner-thickness: 15px;
+        --spinner-animation-time: 1.2s;
+        position: fixed;
+        top:0;
+        left:0;
+        display: grid;
+        place-items: center;
+        width: 100vw;
+        height: 100vh;
+        z-index: 999;
+
+        &::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--color-bg);
+            opacity: var(--backdrop-opacity);
+        }
+
+        &::after {
+            content: '';
+            width: var(--spinner-size);
+            height: var(--spinner-size);
+            clip-path: circle(300px);
+            border: var(--spinner-thickness) solid var(--color-text);
+            border-top-color: var(--color-bg);
+            border-radius: 50%;
+            animation: spin var(--spinner-animation-time) ease infinite;
+        }
+    }
+
+    @keyframes spin {
+        to {
+            rotate: 1turn;
+        }
+    }
+</style>
+
+<script is:inline>
+    window.addEventListener('load', () => {
+        document.getElementById('preload').parentElement.remove();
+        document.documentElement.classList.remove('preloading');
+    })
+</script>

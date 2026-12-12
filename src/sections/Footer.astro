@@ -1,0 +1,122 @@
+---
+import Button from "@components/Button.astro";
+import Logo from "@components/Logo.astro";
+import { CONTACTS, NAVIGATION } from "@/consts";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-brand">
+            <Logo invert />
+            <p class="footer-desc">
+                Not surface-level analytics — real financial reporting for online sellers.
+            </p>
+            <p class="footer-copy">© {year} maxcash. A portfolio project.</p>
+        </div>
+
+        <nav class="footer-nav" aria-labelledby="footer-menu-title">
+            <span class="footer-title accent" id="footer-menu-title">Menu</span>
+            <ul>
+                {NAVIGATION.map(({ id, label }) => (
+                    <li><a href={`#${id}`}>{label}</a></li>
+                ))}
+            </ul>
+        </nav>
+
+        <div class="footer-contacts">
+            <span class="footer-title accent">Contacts</span>
+            <ul>
+                <li><a href={`mailto:${CONTACTS.email}`}>{CONTACTS.email}</a></li>
+                <li><a href={CONTACTS.phoneHref}>{CONTACTS.phone}</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-actions">
+            <Button href="#contact" variant="primary">Get access</Button>
+            <ul class="footer-legal">
+                <li><a href="/privacy-policy/">Privacy policy</a></li>
+            </ul>
+        </div>
+    </div>
+</footer>
+
+<style>
+
+    .accent {
+        color: var(--color-accent);
+    }
+    .footer {
+        background: var(--color-accent-dim);
+        padding: 3rem var(--h-spacing);
+    }
+
+    .footer-container {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1.5fr;
+        gap: 2rem;
+    }
+
+    .footer-desc {
+        margin-top: 1rem;
+        color: var(--color-bg);
+        max-width: 280px;
+    }
+
+    .footer-copy {
+        margin-top: 1rem;
+        color: var(--color-fg);
+        font-size: 0.875rem;
+    }
+
+    .footer-title {
+        display: block;
+        margin-bottom: 1rem;
+        font-weight: 600;
+    }
+
+    .footer-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: end;
+    }
+
+    .footer ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .footer li + li {
+        margin-top: 12px;
+    }
+
+    .footer a {
+        color: var(--color-fg);
+        text-decoration: none;
+    }
+
+    .footer a:hover {
+        color: var(--color-bg);
+    }
+
+    .footer-legal {
+        margin-top: 2rem;
+        text-align: right;
+    }
+    @media (max-width: 1100px) {
+        .footer-container {
+            grid-template-columns: 1fr;
+            align-items: center;
+        }
+        .footer-legal {
+            text-align: left;
+        }
+        .footer-desc {
+            max-width: fit-content;
+        }
+        .footer-actions {
+            align-items: start;
+        }
+    }
+</style>

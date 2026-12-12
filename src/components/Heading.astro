@@ -1,0 +1,45 @@
+---
+type Props = {
+    as?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
+    size?: 'h6' | 'h5' | 'h4' | 'h3' | 'h2' | 'h1' | 'd3' | 'd2' | 'd1';
+    color?: string;
+    accent?: boolean;
+    invert?: boolean;
+    id?: string; 
+};
+
+const {
+    as: Tag = 'h3',
+    color: customColor,
+    size = 'h3',
+    accent,
+    invert,
+    id,
+} = Astro.props;
+
+const color = customColor
+    ?? (invert ? 'var(--color-accent-light)' : 'var(--color-accent-dim)');
+---
+
+<Tag
+    data-size={size}
+    class:list={['root', { accent }]}
+    style={{
+        '--size': `var(--text-${size})`,
+        '--color': color,
+    }}
+    id={id}
+>
+    <slot />
+</Tag>
+
+<style>
+    .root {
+        font-size: calc(var(--size) * 1rem);
+        color: var(--color);
+    }
+
+    .root.accent {
+        color: var(--color-accent);
+    }
+</style>

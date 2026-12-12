@@ -1,0 +1,55 @@
+---
+type Props = {
+    invert?: boolean;
+    class?: string;
+};
+
+const { invert = false, class: className, ...rest } = Astro.props;
+---
+
+<a {...rest} href="/" class:list={['logo', { invert }, className]} aria-label="maxcash — home">
+    <span class="mark" aria-hidden="true">m</span>
+    <span class="word" aria-hidden="true">max<span class="accent-part">cash</span></span>
+</a>
+
+<style>
+    .logo {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        flex-shrink: 0;
+        color: var(--color-accent-dim);
+        font-size: 1.75rem;
+        font-weight: 600;
+        letter-spacing: -0.04em;
+        line-height: 1;
+        text-decoration: none;
+    }
+
+    .logo:focus-visible {
+        outline: 2px solid var(--color-accent);
+        outline-offset: 4px;
+        border-radius: 0.5rem;
+    }
+
+    .mark {
+        display: grid;
+        place-items: center;
+        width: 1.6em;
+        height: 1.6em;
+        padding-bottom: 0.12em;
+        border-radius: 0.5em;
+        background: var(--color-accent);
+        color: var(--color-bg);
+        font-size: 0.85em;
+        box-shadow: 0 4px 10px rgb(7 159 154 / 30%);
+    }
+
+    .accent-part {
+        color: var(--color-accent);
+    }
+
+    .invert {
+        color: var(--color-bg);
+    }
+</style>

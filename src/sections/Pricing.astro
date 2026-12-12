@@ -1,0 +1,101 @@
+---
+import Button from "@components/Button.astro";
+import Heading from "@components/Heading.astro";
+import SectionHeading from "@components/SectionHeading.astro";
+import { PLANS } from "@/content/plans";
+---
+
+<section class="root anchor" id="pricing">
+    <SectionHeading subheading="Pricing">
+        We know how much you <span class="accent">really earn</span>
+    </SectionHeading>
+    <ul class="columns" role="list">
+        {PLANS.map((plan) => (
+            <li class="card">
+                <Heading size="h5">{plan.name}</Heading>
+                <div class="description">
+                    <span class="price">
+                        {plan.from && <span class="price-from">from </span>}${plan.price}<span class="accent">/mo</span>
+                    </span>
+                    <div class="text">
+                        {plan.details.map((line) => <p>{line}</p>)}
+                    </div>
+                </div>
+                <Button href="#contact" variant="primary" data-select-plan={plan.id}>
+                    Choose {plan.name}
+                </Button>
+            </li>
+        ))}
+    </ul>
+</section>
+
+<style>
+    .accent {
+        color: var(--color-accent);
+    }
+    .columns {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+    }
+    .card {
+        line-height: 1.2;
+        background-color: white;
+        border-radius: 2rem;
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+        padding: 1.6rem;
+        box-shadow: var(--box-shadow);
+    }
+
+    .description {
+
+    }
+    .columns {
+        list-style: none;
+    }
+    .price-from {
+        font-size: 1.5rem;
+    }
+    .price {
+        opacity: .9;
+        white-space: nowrap;
+        font-size: 3rem;
+        & > .accent {
+            font-size: 2rem;
+        }
+    }
+    .text {
+        margin-top: 1rem;
+    }
+    .text > p {
+        margin: 0;
+        color: var(--color-text-light);
+    }
+    .card :global(.button) {
+        margin-top: auto;
+    }
+
+    @media (max-width: 1350px) {
+        .card {
+            line-height: 1.1;
+            gap: 1.5rem;
+        }
+        .columns {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        .price {
+            font-size: 2.8rem;
+        }
+    }
+    @media (max-width: 920px) {
+        .price {
+            font-size: 2rem;
+        }
+        .columns {
+            grid-template-columns: 1fr;
+        }
+    }
+
+</style>

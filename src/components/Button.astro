@@ -1,0 +1,180 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+type CommonProps = {
+    size?: 'sm' | 'm' | 'l';
+    variant?: 'primary' | 'secondary' | 'link';
+    block?: boolean;
+    class?: string;
+};
+
+type ButtonProps = CommonProps &
+    Omit<
+        HTMLAttributes<'button'>,
+        keyof CommonProps | 'type' | 'disabled' | 'onclick'
+    > & {
+        href?: never;
+        target?: never;
+        rel?: never;
+        type?: 'button' | 'submit' | 'reset';
+        disabled?: boolean;
+    };
+
+type LinkProps = CommonProps &
+    Omit<
+        HTMLAttributes<'a'>,
+        keyof CommonProps | 'href' | 'target' | 'rel' | 'onclick'
+    > & {
+        href: string;
+        target?: '_blank' | '_self' | '_parent' | '_top';
+        rel?: string;
+        type?: never;
+        disabled?: never;
+    };
+
+type Props = ButtonProps | LinkProps;
+
+const {
+    href,
+    target,
+    rel,
+    size = 'm',
+    variant = 'secondary',
+    block = false,
+    class: className,
+    type = 'button',
+    disabled = false,
+    ...attrs
+} = Astro.props;
+
+const classes = [
+    'button',
+    `button--${variant}`,
+    `button--${size}`,
+    { 'button--block': block },
+    className,
+];
+---
+
+{href ? (
+    <a
+        {...attrs}
+        href={href}
+        target={target}
+        rel={target === '_blank' ? (rel ?? 'noopener noreferrer') : rel}
+        class:list={classes}
+    >
+        <slot />
+    </a>
+) : (
+    <button
+        {...attrs}
+        type={type}
+        disabled={disabled}
+        class:list={classes}
+    >
+        <slot />
+    </button>
+)}
+
+<style>
+    .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        border: 1px solid transparent;
+        font-family: inherit;
+        font-weight: 500;
+        line-height: 1.2;
+        text-align: center;
+        text-decoration: none;
+        white-space: nowrap;
+
+        cursor: pointer;
+        transition:
+            color 0.2s ease,
+            background-color 0.2s ease,
+            border-color 0.2s ease;
+    }
+
+    .button:focus-visible {
+        outline: 2px solid var(--color-accent);
+        outline-offset: 3px;
+    }
+
+    .button:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+    }
+
+    /* Sizes */
+
+    .button--sm {
+        min-height: 2.5rem;
+        padding: 0.5rem 1rem;
+        font-size: 0.875rem;
+    }
+
+    .button--m {
+        min-height: 2.75rem;
+        padding: 0.75rem 1.5rem;
+        font-size: 1rem;
+    }
+
+    .button--l {
+        min-height: 3.25rem;
+        padding: 1rem 2rem;
+        font-size: 1.125rem;
+    }
+
+    .button--block {
+        width: 100%;
+    }
+
+    /* Variants */
+
+    .button--primary {
+        color: var(--color-bg);
+        background-color: var(--color-accent);
+        border-radius: 999px;
+    }
+
+    .button--primary:hover:not(:disabled) {
+        background-color: var(--color-accent-dim);
+    }
+
+    .button--secondary {
+        color: var(--color-accent);
+        background-color: transparent;
+        border-color: var(--color-accent);
+        border-radius: 999px;
+    }
+
+    .button--secondary:hover:not(:disabled) {
+        background-color: var(--color-accent-light);
+    }
+
+    .button--link {
+        min-height: auto;
+        padding: 0;
+
+        color: var(--color-accent);
+        background-color: transparent;
+        border-color: transparent;
+        border-radius: 0;
+
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+    }
+
+    .button--link:hover:not(:disabled) {
+        text-decoration-thickness: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .button {
+            transition: none;
+        }
+    }
+</style>

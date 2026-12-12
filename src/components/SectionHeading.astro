@@ -1,0 +1,50 @@
+---
+import Heading from "@components/Heading.astro";
+import Subheading from "@components/Subheading.astro";
+import ScrollAnimation from "@components/ScrollAnimation.astro";
+
+export type Props = {
+    hText?: string;
+    subheading?: string;
+    animation?: boolean;
+};
+
+const {
+    hText,
+    subheading,
+    animation = true,
+} = Astro.props;
+---
+
+<div class="root">
+    <ScrollAnimation
+        animation="move-up"
+        origin="top center"
+        enabled={animation}
+    >
+        <div class="header">
+            <Heading as="h2" size="h2">{hText}<slot /></Heading>
+            <Subheading slash={!!subheading}>
+                {subheading}<slot name="subheading" />
+            </Subheading>
+        </div>
+    </ScrollAnimation>
+</div>
+
+<style>
+
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 25%;
+        margin-bottom: 3rem;
+    }
+    @media (max-width: 1200px) {
+        .header {
+            flex-direction: column-reverse;
+            margin-top: 5rem;
+            align-items: flex-start;
+        }
+    }
+</style>

@@ -1,0 +1,165 @@
+---
+import Preload from "@components/Preload.astro";
+import BaseHead from "@components/BaseHead.astro";
+import { SITE_TITLE, SITE_DESCRIPTION } from "../consts.ts";
+import { fontScaler } from "@/utils";
+
+const textScale: Record<string, number> = {};
+
+interface Props {
+    title?: string;
+    description?: string;
+    image?: string;
+    type?: "website" | "article";
+}
+
+const {
+    title = SITE_TITLE,
+    description = SITE_DESCRIPTION,
+    image,
+    type
+} = Astro.props;
+
+const sizes = {
+    xs: 1,
+    sm: 3,
+    md: 4,
+    lg: 6,
+    xl: 8,
+    h6: 4,
+    h5: 7,
+    h4: 9,
+    h3: 11,
+    h2: 13,
+    h1: 15,
+    d3: 18,
+    d2: 20,
+    d1: 21,
+};
+
+fontScaler(1.126, -3, 20).map((v, i) => {
+    const id = i + 1;
+    const matches = Object.entries(sizes).filter(([_, scale]) => scale === id);
+    if (matches) {
+        matches.map(([key, _]) => {
+            textScale[`text-${key}`] = v;
+        });
+    }
+});
+---
+
+<!doctype html>
+<html lang="en" class="preloading">
+    <head>
+        <BaseHead title={title} description={description} image={image} type={type}/>
+    </head>
+
+    <body>
+        <Preload />
+        <slot />
+    </body>
+    
+    <script>
+        import Lenis from 'lenis';
+
+        const lenis = new Lenis();
+
+        function raf(time: number) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+
+        window.addEventListener(
+            'load',
+            () => requestAnimationFrame(raf),
+            { once: true },
+        );
+
+        const updateScrollbarWidth = () => {
+            const scrollbarWidth =
+                window.innerWidth - document.body.clientWidth;
+
+            document.body.style.setProperty(
+                '--scrollbar-width',
+                `${scrollbarWidth}px`,
+            );
+        };
+
+        updateScrollbarWidth();
+
+        window.addEventListener('resize', updateScrollbarWidth);
+    </script>
+</html>
+
+<style is:global define:vars={textScale}>
+    :root {
+        --color-bg: #ffffff;
+        --color-fg: #d2d2d2;
+        
+        --color-text: #1c1c1c;
+        --color-text-dim: #000000;
+        --color-text-light: #626262;
+
+        --color-accent: #079f9a;
+        --color-accent-dim: #0F2E2C;
+        --color-accent-light: #f4fbfb;
+
+        --h-scale: 1;
+        --v-spacing: 7rem;
+        --h-spacing: 4rem;
+
+        --gap-spacing: 4rem;
+
+        --logo-scale-height: 200px;
+        --nav-height: 82px;
+    }
+
+    @media (width <= 991px) {
+        :root {
+            --v-spacing: 2rem;
+            --h-spacing: 1rem;
+        } 
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    img {
+        display: block;
+    }
+
+    html {
+        font-family: 'Geist', Arial, sans-serif;
+        background-color: var(--color-bg);
+        color: var(--color-text);
+    }
+
+    html.lenis,
+    html.lenis body {
+        height: auto;
+    }
+
+    html.preloading {
+        overflow: hidden !important;
+        padding-right: var(--scrollbar-width, 17px);
+    }
+
+    .lenis.lenis-smooth {
+        scroll-behavior: auto !important;
+    }
+
+    .lenis.lenis-smooth [data-lenis-prevent] {
+        overscroll-behavior: contain;
+    }
+
+    .lenis.lenis-stopped {
+        overflow: hidden;
+    }
+
+    .lenis.lenis-smooth iframe {
+        pointer-events: none;
+    }
+</style>

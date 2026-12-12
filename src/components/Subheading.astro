@@ -1,0 +1,26 @@
+---
+type Props = {
+    size?: 'h6' | 'h5' | 'h4' | 'h3' | 'h2';
+    slash?: boolean;
+};
+
+const { size = 'h5', slash = true } = Astro.props;
+---
+
+<h5 class:list={['root']} style={{
+    '--size': `var(--text-${size})`
+}}>
+    {slash ? '/': ''}{' '}<slot />
+</h5>
+
+<style>
+    .root {
+        --size: 1;
+        color: var(--color-accent-dim);
+        opacity: .8;
+        font-weight: normal;
+        line-height: 1;
+        font-size: calc(var(--size) * 1rem);
+        text-wrap-mode: nowrap;
+    }
+</style>

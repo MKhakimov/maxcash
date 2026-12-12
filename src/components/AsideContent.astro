@@ -1,0 +1,54 @@
+---
+type Props = {
+    asideWidth?: number;
+    reverse?: boolean;
+};
+
+const { asideWidth = 50, reverse } = Astro.props;
+---
+<div class:list={["root", reverse && 'is-reversed']} style={{
+    '--aside-width': asideWidth,
+}}>
+    <div class="aside">
+        <slot name="aside" />
+    </div>
+    <div class="content">
+        <slot name="content"></slot>
+    </div>
+</div>
+
+<style>
+    .root {
+        --aside-width-p: calc(var(--aside-width) * 1%);
+        display: grid;
+        gap: 2rem;
+    }
+
+    .root:is(:not(.is-reversed)) {
+        grid-template-columns: var(--aside-width-p) 1fr;
+        grid-template-areas: "a b";
+    }
+
+    .root:is(.is-reversed) {
+        grid-template-columns: 1fr var(--aside-width-p);
+        grid-template-areas: "b a";
+    }
+
+    .aside {
+        width: 100%;
+        grid-area: a;
+        overflow: hidden;
+        border-radius: 1rem;
+    }
+
+    .content {
+        grid-area: b;
+    }
+    @media (width <= 991px) {
+        .root {
+            grid-template-columns: none !important;
+            grid-template-areas: "a" "b" !important;
+            column-gap: 0;
+        }
+    }
+</style>

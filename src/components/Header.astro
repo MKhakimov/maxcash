@@ -1,0 +1,174 @@
+---
+import Modal from '@components/Modal.astro';
+import HeaderLink from '@components/HeaderLink.astro';
+import Button from '@components/Button.astro';
+import Logo from '@components/Logo.astro';
+import Icon from '@components/Icon.astro';
+import { CONTACTS, NAVIGATION } from '@/consts';
+
+const NAV_DRAWER = 'navigation-drawer';
+---
+
+<header class="root">
+    <div class="nav">
+        <Logo class="header-logo" />
+        <nav class="nav-links" aria-label="Main navigation">
+            {NAVIGATION.map(({ id, label }) => (
+                <HeaderLink href={`#${id}`}>{label}</HeaderLink>
+            ))}
+        </nav>
+        <Button variant="primary" href="#contact">Get started</Button>
+        <button
+            class="burger"
+            type="button"
+            data-modal-open={NAV_DRAWER}
+            aria-label="Open menu"
+            aria-haspopup="dialog"
+            aria-controls={NAV_DRAWER}
+        >
+            <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+    </div>
+</header>
+
+<Modal id={NAV_DRAWER} label="Menu">
+    <div class="drawer-content">
+        <nav class="drawer-links" aria-label="Mobile navigation">
+            {NAVIGATION.map(({ id, label }) => (
+                <HeaderLink href={`#${id}`} data-modal-close>{label}</HeaderLink>
+            ))}
+        </nav>
+        <div class="drawer-footer">
+            <div class="drawer-contact">
+                <a href={`mailto:${CONTACTS.email}`} class="drawer-contact-link" aria-label="Email us">
+                    <Icon name="mail" class="drawer-contact-icon" />
+                </a>
+                <a href={CONTACTS.phoneHref} class="drawer-contact-link" aria-label="Call us">
+                    <Icon name="phone" class="drawer-contact-icon" />
+                </a>
+            </div>
+            <Button href="#contact" variant="primary" data-modal-close>
+                Get started
+            </Button>
+        </div>
+    </div>
+</Modal>
+
+<style>
+	.root {
+		padding-inline: var(--h-spacing);
+        position: fixed;
+        width: 100%;
+        top: 1rem;
+        z-index: 99;
+    }
+    .drawer-content {
+        background: var(--color-bg);
+        padding-inline: 2rem;
+        padding-block: 1rem 3rem;
+        font-size: 1.5rem;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+
+    }
+    .drawer-contact {
+        margin-top: auto;
+        display: flex;
+        gap: .8rem;
+        margin-bottom: 1rem;
+
+    }
+    .drawer-links {
+        padding-top: 4rem;
+        display: flex;
+        flex-direction: column;
+    }
+    .drawer-contact-icon {
+        flex-shrink: 0;
+        width: 2.5rem;
+        height: 2.5rem;
+        color: var(--color-accent);
+        border: 1px solid var(--color-accent);
+        border-radius: 9rem;
+        padding: 0.4rem;
+    }
+
+	.nav {
+		display: flex;
+		align-items: center;
+        justify-content: center;
+        gap: 2rem;
+	}
+
+    .nav-links {
+        margin-inline: auto;
+        justify-self: center;
+        align-self: center;
+        flex-wrap: wrap;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        padding:.5rem 2rem;
+        box-shadow: var(--box-shadow);
+        border-radius: 10rem;
+        background-color: rgba(255, 255, 255, 0.474);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+    }
+
+    .header-logo {
+        padding: 0.4rem 1rem 0.4rem 0.4rem;
+        border-radius: 10rem;
+        background-color: rgba(255, 255, 255, 0.7);
+        box-shadow: var(--box-shadow);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+    }
+
+    .burger {
+        cursor: pointer;
+        display: none;
+        border: none;
+        background: var(--color-accent);
+        height: 3rem;
+        width: 3rem;
+        border-radius: 19rem;
+        flex-shrink: 0;
+        box-shadow: rgba(0, 0, 0, 0.2) 0px 4px 8px;
+        & svg {
+            padding: .7rem;
+        }
+
+    }
+
+    @media (max-width: 1200px) {
+        .root {
+            padding-inline: 1rem;
+        }
+        .nav {
+            gap: 1rem;
+        }
+        .nav-links {
+            display: none;
+        }
+        .burger {
+            display: block;
+        }
+        .button {
+            margin-inline: auto;
+        }
+    }
+
+    @media (max-width: 650px) {
+        .button {
+            display: none;
+        }
+        .nav {
+            justify-content: space-between;
+        }
+    }
+
+</style>

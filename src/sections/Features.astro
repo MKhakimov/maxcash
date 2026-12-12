@@ -1,0 +1,135 @@
+---
+import featuresImg from '@assets/workspace.webp';
+import { Image } from 'astro:assets';
+import SectionHeading from "@components/SectionHeading.astro";
+
+const reasons = [
+    {
+        title: 'Always up to date',
+        text: 'Data refreshes automatically every day, no exports or uploads required.',
+    },
+    {
+        title: 'Accurate to the cent',
+        text: 'We only use official marketplace APIs, so every report matches your seller account exactly.',
+    },
+    {
+        title: 'Simple and clear',
+        text: 'We set everything up for your store and guide you step by step into the world of precise numbers.',
+    },
+    {
+        title: 'Secure by default',
+        text: 'Your data is encrypted in transit and at rest, with access limited to your team.',
+    },
+];
+---
+
+<section class="root">
+    <SectionHeading subheading="Why us">
+        <span class="accent">Analytics on every product</span> — before fees eat your margin
+    </SectionHeading>
+    <div class="aside">
+        <div class="image-wrapper">
+            <Image src={featuresImg} class="image" alt="" widths={[480, 800, 1200]} sizes="(max-width: 1200px) 100vw, 45vw" />
+        </div>
+        <ol class="rows" role="list">
+            {reasons.map(({ title, text }, i) => (
+                <li class="row">
+                    <span class:list={['number', 'accent']} aria-hidden="true">
+                        {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <div class="content">
+                        <h3 class="heading">{title}</h3>
+                        <p class="text">{text}</p>
+                    </div>
+                </li>
+            ))}
+        </ol>
+    </div>
+</section>
+
+<style>
+
+    @keyframes floatY {
+        from {
+            top: 0;
+        }
+        to {
+            top: calc(100% - 10rem);
+        }
+    }
+
+    .accent {
+        color: var(--color-accent);
+    }
+    .aside {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+    .image-wrapper {
+        position: relative;
+        border-right: 3px solid rgb(205, 205, 205);
+        padding-right: 2rem;
+    }
+    .rows {
+        padding-left: 2rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: relative;
+    }
+    .rows::before {
+        content: '';
+        border-left: 3px solid var(--color-accent);
+        position: absolute;
+        height: 10rem;
+        top: 0;
+        left: -3px;
+        animation: floatY 3s linear infinite alternate;
+    }
+
+    .row {
+        list-style: none;
+        display: flex;
+        gap: 4rem;
+    }
+    .text {
+        color: var(--color-text-light);
+    }
+    .number {
+        flex: 0 0 3ch;
+        font-size: 2rem;
+        font-variant-numeric: tabular-nums;
+    }
+    .image-wrapper {
+        max-height: 50rem;
+    }
+    .image {
+        width: 100%;
+        height: 100%;
+        border-radius: 2rem;
+        object-fit: cover;
+    }
+    @media (max-width: 1200px) {
+        .rows {
+            padding-left: .3rem;
+        }
+        .row {
+            display: flex;
+            gap: 1.4rem;
+        }
+        .number {
+            font-size: 1.5rem;
+        }
+        .heading {
+            font-size: 2rem;
+        }
+        .image-wrapper {
+            display: none;
+        }
+        .aside {
+            display: grid;
+            grid-template-columns: 1fr;
+        }
+    }
+
+</style>

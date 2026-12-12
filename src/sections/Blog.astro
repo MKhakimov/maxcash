@@ -1,0 +1,248 @@
+---
+import { getCollection } from "astro:content";
+import { Image } from "astro:assets";
+import SectionHeading from "@components/SectionHeading.astro";
+
+const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
+    (a, b) => a.data.order - b.data.order,
+);
+---
+
+<section class="root" id="blog">
+    <div class="heading">
+        <SectionHeading hText="Blog" />
+    </div>
+
+    <div class="blaze-slider my-slider">
+        <div class="blaze-container">
+            <div class="blaze-track-container">
+                <div class="blaze-track">
+                    {
+                        posts.map(({ id, data }) => (
+                            <article class="card">
+                                <a href={`/articles/${id}/`} class="card-link">
+                                    <div class="card-media">
+                                        <Image
+                                            src={data.image}
+                                            alt=""
+                                            widths={[400, 700]}
+                                            sizes="(max-width: 500px) 100vw, (max-width: 900px) 50vw, 33vw"
+                                        />
+                                        <span class="card-tag">{data.tag}</span>
+                                    </div>
+
+                                    <div class="card-content">
+                                        <h3 class="card-title">
+                                            {data.cardTitle}
+                                        </h3>
+                                        <p class="card-description">
+                                            {data.cardDescription}
+                                        </p>
+                                    </div>
+                                </a>
+                            </article>
+                        ))
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="blaze-prev" aria-label="Previous slide">
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="50"
+                    height="50"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    ><path d="M19 12H6M12 5l-7 7 7 7"></path></svg
+                >
+            </button>
+            <button class="blaze-next" aria-label="Next slide">
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="50"
+                    height="50"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    ><path d="M19 12H6M12 5l-7 7 7 7"></path></svg
+                >
+            </button>
+        </div>
+    </div>
+</section>
+
+<script>
+    import BlazeSlider from 'blaze-slider';
+    import 'blaze-slider/dist/blaze.css';
+
+    const sliderEl = document.querySelector<HTMLElement>(
+        '.blaze-slider.my-slider',
+    );
+
+    if (sliderEl) {
+        const totalSlides =
+            sliderEl.querySelectorAll('.blaze-track > *').length;
+
+        if (totalSlides > 0) {
+            new BlazeSlider(sliderEl, {
+                all: {
+                    slidesToShow: Math.min(3, totalSlides),
+                    slidesToScroll: 1,
+                    transitionDuration: 300,
+                    loop: false,
+                },
+                '(max-width: 900px)': {
+                    slidesToShow: Math.min(2, totalSlides),
+                    slidesToScroll: 1,
+                },
+                '(max-width: 500px)': {
+                    slidesToShow: 1,
+                    slidesToScroll: 1,
+                },
+            });
+        }
+    }
+</script>
+
+<style>
+    .blaze-slider.my-slider {
+        position: relative;
+        --slides-to-show: 3;
+        --slide-gap: 1.5rem;
+    }
+
+    @media (max-width: 900px) {
+        .blaze-slider.my-slider {
+            --slides-to-show: 2;
+        }
+    }
+
+    .blaze-slider.dragging .blaze-track {
+        cursor: grabbing;
+    }
+    .blaze-track-container {
+        padding-inline: var(--h-spacing);
+    }
+    .blaze-next,
+    .blaze-prev {
+        border: none;
+        cursor: pointer;
+        background: none;
+        svg {
+            overflow: hidden;
+            border-radius: 99rem;
+            color: var(--color-accent-light);
+            height: 3.5rem;
+            width: 3.5rem;
+            padding: 0.5rem;
+            background-color: var(--color-accent);
+            opacity: 0.6;
+            transition: opacity 0.2s linear;
+            &:hover {
+                opacity: 1;
+            }
+        }
+    }
+
+    .blaze-next {
+        transform: rotate(180deg);
+    }
+    .blaze-slider.start .blaze-prev,
+    .blaze-slider.end .blaze-next {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+    .heading {
+        padding-inline: var(--h-spacing);
+    }
+    .controls {
+        position: absolute;
+        top: 40%;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        justify-content: space-between;
+        width: 90vw;
+    }
+
+    .root {
+        margin-block: var(--v-spacing);
+        margin-inline: 0;
+    }
+    .card {
+        height: 100%;
+    }
+
+    .card-link {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        text-decoration: none;
+        color: inherit;
+    }
+
+    .card-media {
+        position: relative;
+        border-radius: 20px;
+        overflow: hidden;
+    }
+
+    .card-media img {
+        width: 100%;
+        height: 100%;
+        aspect-ratio: 3 / 2;
+        object-fit: cover;
+        display: block;
+    }
+
+    .card-tag {
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        background: #fff;
+        color: var(--color-accent-dim);
+        padding: 6px 14px;
+        border-radius: 999px;
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+    .card-content {
+        padding-top: 16px;
+    }
+
+    .card-title {
+        font-size: 28px;
+        line-height: 1.2;
+        margin: 0 0 12px;
+    }
+
+    .card-description {
+        font-size: 16px;
+        line-height: 1.5;
+        color: var(--color-text-light);
+        margin: 0 0 12px;
+    }
+
+    .card:hover .card-title {
+        text-decoration: underline;
+    }
+
+    @media (max-width: 500px) {
+        .blaze-slider.my-slider {
+            --slides-to-show: 1;
+        }
+        .controls {
+            display: none;
+        }
+    }
+</style>
