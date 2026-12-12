@@ -17,7 +17,7 @@ const NAV_DRAWER = 'navigation-drawer';
                 <HeaderLink href={`#${id}`}>{label}</HeaderLink>
             ))}
         </nav>
-        <Button variant="primary" href="#contact">Get started</Button>
+        <Button class="header-cta" variant="primary" href="#contact">Get started</Button>
         <button
             class="burger"
             type="button"
@@ -157,13 +157,13 @@ const NAV_DRAWER = 'navigation-drawer';
         .burger {
             display: block;
         }
-        .button {
+        .header-cta {
             margin-inline: auto;
         }
     }
 
     @media (max-width: 650px) {
-        .button {
+        .header-cta {
             display: none;
         }
         .nav {

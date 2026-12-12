@@ -16,7 +16,7 @@ import SectionHeading from "@components/SectionHeading.astro";
         <div class="buttons" role="tablist" aria-label="Product features" aria-orientation="vertical">
             {TabsData.map(({ tab }, i) => (
                 <button
-                    class:list={["button", { active: i === 0 }]}
+                    class:list={["tab-button", { active: i === 0 }]}
                     type="button"
                     role="tab"
                     id={`feature-tab-${i}`}
@@ -45,12 +45,18 @@ import SectionHeading from "@components/SectionHeading.astro";
                                     <span set:html={tab.content} />
                                 </Text>
                             </div>
-                            <Button href="#contact" variant="primary">
+                            <Button href="#contact" variant="primary" size="l">
                                 Get access
                             </Button>
                         </div>
                         <div class="image-wrapper" slot="aside">
-                            <Banner imgImport={tab.image} alt={tab.imageAlt} imgHeight="60vh" />
+                            <Banner
+                                imgImport={tab.image}
+                                alt={tab.imageAlt}
+                                imgHeight="60vh"
+                                widths={[480, 800, 1200]}
+                                sizes="(max-width: 990px) 100vw, 35vw"
+                            />
                         </div>
                     </AsideContent>
                 </div>
@@ -78,7 +84,7 @@ import SectionHeading from "@components/SectionHeading.astro";
         border-right: 1px solid var(--color-accent-light);
         padding: 2rem;
     }
-    .button {
+    .tab-button {
         text-align: left;
         text-wrap: nowrap;
         font-size: inherit;
@@ -118,7 +124,21 @@ import SectionHeading from "@components/SectionHeading.astro";
         padding: 2rem;
         color: var(--color-bg);
         height: 100%;
+        animation: tab-fade-in 0.35s ease-out;
     }
+
+    @keyframes tab-fade-in {
+        from {
+            opacity: 0;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .tab-view {
+            animation: none;
+        }
+    }
+
     @media (max-width: 990px) {
         .inner {
             display: block;
@@ -132,7 +152,7 @@ import SectionHeading from "@components/SectionHeading.astro";
             border-radius: 1rem;
 
         }
-        .button {
+        .tab-button {
             margin: .5rem .1rem .2rem 1rem;
         }
         .tab-view {
@@ -149,6 +169,7 @@ import SectionHeading from "@components/SectionHeading.astro";
     }
     .tab-content :global(.button--primary) {
         align-self: flex-start;
+        min-width: 12rem;
         margin-top: 2rem;
         color: var(--color-accent-dim);
         background-color: var(--color-bg);
@@ -179,6 +200,14 @@ import SectionHeading from "@components/SectionHeading.astro";
             });
         };
 
+        const tablist = root.querySelector<HTMLElement>('[role="tablist"]');
+        const horizontal = window.matchMedia("(max-width: 990px)");
+        const syncOrientation = () => {
+            tablist?.setAttribute("aria-orientation", horizontal.matches ? "horizontal" : "vertical");
+        };
+        syncOrientation();
+        horizontal.addEventListener("change", syncOrientation);
+
         tabs.forEach((tab, i) => {
             tab.addEventListener("click", () => select(i));
             tab.addEventListener("keydown", (event) => {
@@ -188,11 +217,17 @@ import SectionHeading from "@components/SectionHeading.astro";
                     ArrowUp: -1,
                     ArrowLeft: -1,
                 };
+                const last = tabs.length - 1;
+                const targets: Record<string, number> = {
+                    Home: 0,
+                    End: last,
+                };
                 const step = keys[event.key];
-                if (step === undefined) return;
+                const direct = targets[event.key];
+                if (step === undefined && direct === undefined) return;
 
                 event.preventDefault();
-                const next = (i + step + tabs.length) % tabs.length;
+                const next = direct ?? (i + step + tabs.length) % tabs.length;
                 select(next);
                 tabs[next].focus();
             });

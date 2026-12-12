@@ -1,6 +1,14 @@
 import type { ImageMetadata } from 'astro';
-import tabImg0 from '@assets/feature-dashboard.webp';
-import tabImg1 from '@assets/feature-documents.webp';
+import dataImportImg from '@assets/features/data-import.webp';
+import pnlImg from '@assets/features/pnl.webp';
+import weeklyReportImg from '@assets/features/weekly-report.webp';
+import cashFlowImg from '@assets/features/cash-flow.webp';
+import netWorthImg from '@assets/features/net-worth.webp';
+import dailyPulseImg from '@assets/features/daily-pulse.webp';
+import skuMarginImg from '@assets/features/sku-margin.webp';
+import adAnalyticsImg from '@assets/features/ad-analytics.webp';
+import planActualImg from '@assets/features/plan-actual.webp';
+import oddChargesImg from '@assets/features/odd-charges.webp';
 
 export type FeatureTab = {
     tab: string;
@@ -25,8 +33,8 @@ const tabs: FeatureTab[] = [
                 <li><strong>Manual entries</strong> — only for what no API can know.</li>
             </ul>
         `,
-        image: tabImg0,
-        imageAlt: 'Monitor showing analytics charts and key metrics',
+        image: dataImportImg,
+        imageAlt: 'Laptop showing a revenue page while someone works at a desk',
     },
     {
         tab: 'P&L',
@@ -43,7 +51,7 @@ const tabs: FeatureTab[] = [
                 <li><strong>Three key numbers</strong> — gross, operating and net profit.</li>
             </ul>
         `,
-        image: tabImg1,
+        image: pnlImg,
         imageAlt: 'Financial documents and a calculator on a desk',
     },
     {
@@ -61,8 +69,8 @@ const tabs: FeatureTab[] = [
                 <li>Instant alerts on drops in logistics or ad efficiency.</li>
             </ul>
         `,
-        image: tabImg0,
-        imageAlt: 'Monitor showing analytics charts and key metrics',
+        image: weeklyReportImg,
+        imageAlt: 'Hand-drawn growth chart on paper next to pens and a ruler',
     },
     {
         tab: 'Cash flow',
@@ -79,8 +87,8 @@ const tabs: FeatureTab[] = [
                 <li><strong>Balances</strong> at the start and end of every period.</li>
             </ul>
         `,
-        image: tabImg1,
-        imageAlt: 'Financial documents and a calculator on a desk',
+        image: cashFlowImg,
+        imageAlt: 'Hands counting a stack of dollar bills',
     },
     {
         tab: 'Net worth',
@@ -97,8 +105,8 @@ const tabs: FeatureTab[] = [
                 <li>Check that equity growth matches net profit minus dividends.</li>
             </ul>
         `,
-        image: tabImg0,
-        imageAlt: 'Monitor showing analytics charts and key metrics',
+        image: netWorthImg,
+        imageAlt: 'Person stacking coins into growing piles',
     },
     {
         tab: 'Daily pulse',
@@ -114,8 +122,8 @@ const tabs: FeatureTab[] = [
                 <li>Ad spend and <strong>ACoS</strong>.</li>
             </ul>
         `,
-        image: tabImg1,
-        imageAlt: 'Financial documents and a calculator on a desk',
+        image: dailyPulseImg,
+        imageAlt: 'Monitor showing analytics charts and key metrics',
     },
     {
         tab: 'SKU margin',
@@ -131,8 +139,8 @@ const tabs: FeatureTab[] = [
                 <li>Stock turnover and projected sell-out date.</li>
             </ul>
         `,
-        image: tabImg0,
-        imageAlt: 'Monitor showing analytics charts and key metrics',
+        image: skuMarginImg,
+        imageAlt: 'Close-up of a line chart on a screen',
     },
     {
         tab: 'Ad analytics',
@@ -148,8 +156,8 @@ const tabs: FeatureTab[] = [
                 <li>Impact of ads on the bottom line.</li>
             </ul>
         `,
-        image: tabImg1,
-        imageAlt: 'Financial documents and a calculator on a desk',
+        image: adAnalyticsImg,
+        imageAlt: 'Phone and laptop displaying campaign charts',
     },
     {
         tab: 'Plan vs actual',
@@ -164,8 +172,8 @@ const tabs: FeatureTab[] = [
                 <li>Root causes of every deviation.</li>
             </ul>
         `,
-        image: tabImg0,
-        imageAlt: 'Monitor showing analytics charts and key metrics',
+        image: planActualImg,
+        imageAlt: 'Team meeting around a table with a presentation',
     },
     {
         tab: 'Odd charges',
@@ -180,8 +188,8 @@ const tabs: FeatureTab[] = [
                 <li>Abnormal logistics charges.</li>
             </ul>
         `,
-        image: tabImg1,
-        imageAlt: 'Financial documents and a calculator on a desk',
+        image: oddChargesImg,
+        imageAlt: 'Pile of statements and receipts with a pen',
     },
 ];
 

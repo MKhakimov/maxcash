@@ -9,6 +9,8 @@ type Props = {
     imgFit?: string;
     imgPosition?: [number, number];
     alt?: string;
+    widths?: number[];
+    sizes?: string;
 };
 
 const {
@@ -18,7 +20,9 @@ const {
     imgFit = 'cover',
     imgPosition = [50, 50],
     alt = '',
-    imgImport
+    imgImport,
+    widths,
+    sizes,
 } = Astro.props;
 ---
 
@@ -29,7 +33,7 @@ const {
     '--img-pos': imgPosition.map(p => p + '%').join(' ')
 }}>
     <div class="image-wrapper">
-        {imgImport && <Image class="image" src={imgImport} alt={alt} />}
+        {imgImport && <Image class="image" src={imgImport} alt={alt} widths={widths} sizes={sizes} />}
         {imgSrc && <img loading="lazy"  class="image" src={imgSrc} alt={alt} />}
     </div>
     <slot /> 
