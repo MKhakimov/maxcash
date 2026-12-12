@@ -45,7 +45,16 @@ const year = new Date().getFullYear();
 <style>
 
     .accent {
-        color: var(--color-accent);
+        color: var(--color-highlight);
+    }
+
+    .footer-actions :global(.button--primary) {
+        color: var(--color-accent-dim);
+        background-color: var(--color-highlight);
+    }
+
+    .footer-actions :global(.button--primary:hover) {
+        background-color: var(--color-bg);
     }
     .footer {
         background: var(--color-accent-dim);
@@ -91,12 +100,12 @@ const year = new Date().getFullYear();
         margin-top: 12px;
     }
 
-    .footer a {
+    .footer li a {
         color: var(--color-fg);
         text-decoration: none;
     }
 
-    .footer a:hover {
+    .footer li a:hover {
         color: var(--color-bg);
     }
 

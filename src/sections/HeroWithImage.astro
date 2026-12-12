@@ -26,7 +26,7 @@ import { Image } from 'astro:assets';
         margin: 0;
         display: flex;
         align-items: center;
-        background: linear-gradient(180deg,#F3F5F6 0%, #F3F5F6 63%, #e9ebec 100%);
+        background: linear-gradient(180deg, var(--color-surface) 0%, var(--color-surface) 63%, var(--color-surface-strong) 100%);
         padding-inline: 10rem;
         padding-top: 5%;
     }
@@ -38,7 +38,7 @@ import { Image } from 'astro:assets';
         margin-block: 5rem;
         border-radius: 2rem;
         object-fit: cover;
-        box-shadow: 0 20px 40px rgb(15 46 44 / 18%);
+        box-shadow: 0 20px 40px rgb(var(--color-accent-dim-rgb) / 18%);
     }
 
     .caption {
