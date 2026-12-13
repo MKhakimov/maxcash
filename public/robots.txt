@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://maxcash-ruddy.vercel.app/sitemap-index.xml

@@ -4,6 +4,6 @@ import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-    site: 'https://maxcash.vercel.app',
+    site: 'https://maxcash-ruddy.vercel.app',
     integrations: [mdx(), sitemap()],
 });
