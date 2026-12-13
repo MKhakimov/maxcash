@@ -1,0 +1,38 @@
+---
+import Heading from "@components/Heading.astro";
+import Subheading from "@components/Subheading.astro";
+import Text from "@components/Text.astro";
+import ScrollAnimation from "@components/ScrollAnimation.astro";
+
+type Props = {
+    eyebrow: string;
+    title: string;
+};
+
+const { eyebrow, title } = Astro.props;
+---
+
+<section class="root">
+    <ScrollAnimation origin="top center">
+        <div class="content">
+            <Subheading>{eyebrow}</Subheading>
+            <Heading as="h2" size="h1">{title}</Heading>
+            <Text size="xl"><slot /></Text>
+        </div>
+    </ScrollAnimation>
+</section>
+
+<style>
+    .root {
+        width: min(46rem, 90vw);
+        margin-inline: auto;
+    }
+
+    .content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+        text-align: center;
+    }
+</style>

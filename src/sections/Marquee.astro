@@ -1,0 +1,153 @@
+---
+type Props = {
+    items: string[];
+    label: string;
+    mode?: 'auto' | 'scroll';
+    direction?: 'normal' | 'reverse';
+    speed?: keyof typeof speedMultipliers;
+};
+
+const speedMultipliers = {
+    slow: 2,
+    normal: 1,
+    fast: 0.5,
+};
+
+const {
+    items,
+    label,
+    mode = 'auto',
+    direction = 'normal',
+    speed = 'normal',
+} = Astro.props;
+---
+
+<section class="root" aria-label={label}>
+    <moving-content
+        class:list={['track', `track--${mode}`]}
+        style={{
+            '--direction': direction,
+            '--speed': speedMultipliers[speed],
+        }}
+    >
+        <ul class="content" data-content>
+            {items.map((item) => <li class="item">{item}</li>)}
+        </ul>
+    </moving-content>
+</section>
+
+<style>
+    @keyframes marquee {
+        to {
+            transform: translateX(-100%);
+        }
+    }
+
+    .root {
+        margin: 0;
+        padding-block: 2.5rem;
+        background: var(--color-surface-strong);
+    }
+
+    .track {
+        display: flex;
+        overflow: clip;
+        user-select: none;
+    }
+
+    .content {
+        display: flex;
+        flex-shrink: 0;
+        align-items: center;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        animation: marquee linear both;
+        animation-direction: var(--direction);
+    }
+
+    .track--auto .content {
+        animation-duration: calc(var(--content-width, 1500) * 1s / 40 * var(--speed));
+        animation-iteration-count: infinite;
+    }
+
+    .track--scroll .content {
+        animation-timeline: view();
+        animation-range: cover;
+    }
+
+    .item {
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
+        font-size: clamp(1.5rem, 3vw, 2.5rem);
+        font-weight: 500;
+        line-height: 1;
+        white-space: nowrap;
+        color: var(--color-accent-dim);
+
+        &::after {
+            content: '';
+            width: 0.35em;
+            height: 0.35em;
+            margin-inline: 0.9em;
+            border-radius: 50%;
+            background: var(--color-accent);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .content {
+            animation: none;
+        }
+    }
+</style>
+
+<script>
+    class MovingContent extends HTMLElement {
+        private content: HTMLElement | null = null;
+        private observer = new ResizeObserver(() => this.fill());
+
+        connectedCallback() {
+            this.content = this.querySelector<HTMLElement>('[data-content]');
+            if (!this.content) return;
+            this.fill();
+            this.observer.observe(this);
+        }
+
+        disconnectedCallback() {
+            this.observer.disconnect();
+        }
+
+        private fill() {
+            const content = this.content;
+            if (!content) return;
+            const width = content.offsetWidth;
+            if (!width) return;
+
+            this.style.setProperty('--content-width', `${width}`);
+            const copies = Math.ceil(this.offsetWidth / width) + 1;
+            if (this.children.length === copies) return;
+
+            const clones = Array.from({ length: copies - 1 }, () => {
+                const clone = content.cloneNode(true) as HTMLElement;
+                clone.removeAttribute('data-content');
+                clone.setAttribute('aria-hidden', 'true');
+                return clone;
+            });
+            this.replaceChildren(content, ...clones);
+
+            const time = content.getAnimations()[0]?.currentTime;
+            if (typeof time !== 'number') return;
+            clones.forEach((clone) => {
+                clone.getAnimations().forEach((animation) => {
+                    animation.currentTime = time;
+                });
+            });
+        }
+    }
+
+    if (!customElements.get('moving-content')) {
+        customElements.define('moving-content', MovingContent);
+    }
+</script>
