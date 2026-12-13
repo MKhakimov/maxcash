@@ -8,6 +8,15 @@ export const CONTACTS = {
     phoneHref: 'tel:+15550100199',
 } as const;
 
+export const AUTHOR = {
+    name: 'Maksim Khakimov',
+    email: 'hakimov.maxim@gmail.com',
+    github: 'https://github.com/MKhakimov',
+    linkedin: 'https://www.linkedin.com/in/maksim-khakimov-90452025a/',
+} as const;
+
+export const REPO_URL = 'https://github.com/MKhakimov/maxcash';
+
 export const NAVIGATION = [
     { id: 'benefits', label: 'Benefits' },
     { id: 'features', label: 'Features' },

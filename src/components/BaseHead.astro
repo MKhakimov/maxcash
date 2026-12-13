@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { SITE_TITLE } from '../consts';
+import { AUTHOR, SITE_TITLE } from '../consts';
 
 type Props = {
     title: string;
@@ -34,6 +34,7 @@ const imageURL = new URL(image, Astro.site);
     href={new URL('/rss.xml', Astro.site)}
 />
 
+<meta name="author" content={AUTHOR.name} />
 <meta name="generator" content={Astro.generator} />
 
 <link rel="canonical" href={canonicalURL} />
