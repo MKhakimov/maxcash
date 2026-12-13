@@ -3,6 +3,8 @@
 Landing page for **maxcash**, a fictional financial analytics service for marketplace sellers.
 Built as a portfolio project to demonstrate production-grade frontend work with Astro.
 
+**Live demo:** [maxcash-ruddy.vercel.app](https://maxcash-ruddy.vercel.app)
+
 > maxcash is not a real company. All names, prices, case studies and contacts are fictional,
 > and every form on the site runs in demo mode — nothing is sent anywhere.
 
