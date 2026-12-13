@@ -1,7 +1,7 @@
 ---
 import Button from "@components/Button.astro";
 import Logo from "@components/Logo.astro";
-import { CONTACTS, NAVIGATION } from "@/consts";
+import { AUTHOR, CONTACTS, NAVIGATION, REPO_URL } from "@/consts";
 
 const year = new Date().getFullYear();
 ---
@@ -13,7 +13,6 @@ const year = new Date().getFullYear();
             <p class="footer-desc">
                 Not surface-level analytics — real financial reporting for online sellers.
             </p>
-            <p class="footer-copy">© {year} maxcash. A portfolio project.</p>
         </div>
 
         <nav class="footer-nav" aria-labelledby="footer-menu-title">
@@ -38,6 +37,31 @@ const year = new Date().getFullYear();
             <ul class="footer-legal">
                 <li><a href="/privacy-policy/">Privacy policy</a></li>
             </ul>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <div class="footer-row">
+            <p class="footer-disclaimer">
+                maxcash is a fictional product built as a portfolio project. Not a real service, no data is collected.
+            </p>
+            <a class="footer-source" href={REPO_URL} target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+        </div>
+
+        <div class="footer-row">
+            <div class="footer-author">
+                <p>Designed &amp; built by <a href={AUTHOR.github} target="_blank" rel="noopener noreferrer">{AUTHOR.name}</a></p>
+                <ul aria-label="Author contacts">
+                    <li><a href={`mailto:${AUTHOR.email}`}>Email</a></li>
+                    <li><a href={AUTHOR.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+                    <li><a href={AUTHOR.github} target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                </ul>
+            </div>
+            <p class="footer-meta">
+                © {year} maxcash · Astro 5 · TypeScript · SCSS · Vercel ·
+                Photos from <a href="https://unsplash.com" target="_blank" rel="noopener noreferrer">Unsplash</a> ·
+                <a href="/rss.xml">RSS</a>
+            </p>
         </div>
     </div>
 </footer>
@@ -73,11 +97,6 @@ const year = new Date().getFullYear();
         max-width: 280px;
     }
 
-    .footer-copy {
-        margin-top: 1rem;
-        color: var(--color-fg);
-        font-size: 0.875rem;
-    }
 
     .footer-title {
         display: block;
@@ -113,6 +132,59 @@ const year = new Date().getFullYear();
         margin-top: 2rem;
         text-align: right;
     }
+    .footer-bottom {
+        margin-top: 2.5rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid rgb(var(--color-highlight-rgb) / 0.2);
+        font-size: 0.875rem;
+        color: var(--color-fg);
+    }
+
+    .footer-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 0.75rem 2rem;
+    }
+
+    .footer-row + .footer-row {
+        margin-top: 1rem;
+    }
+
+    .footer-bottom a {
+        color: var(--color-highlight);
+        text-underline-offset: 0.2em;
+    }
+
+    .footer-bottom a:hover {
+        color: var(--color-bg);
+    }
+
+    .footer-source {
+        font-weight: 600;
+    }
+
+    .footer-author {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0.5rem 1.5rem;
+    }
+
+    .footer-author ul {
+        display: flex;
+        gap: 1rem;
+    }
+
+    .footer-author li + li {
+        margin-top: 0;
+    }
+
+    .footer-author li a {
+        color: var(--color-highlight);
+    }
+
     @media (max-width: 1100px) {
         .footer-container {
             grid-template-columns: 1fr;
