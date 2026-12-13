@@ -124,6 +124,9 @@ import SectionHeading from "@components/SectionHeading.astro";
         padding: 2rem;
         color: var(--color-bg);
         height: 100%;
+    }
+
+    .tab-view > :global(*) {
         animation: tab-fade-in 0.35s ease-out;
     }
 
@@ -134,7 +137,7 @@ import SectionHeading from "@components/SectionHeading.astro";
     }
 
     @media (prefers-reduced-motion: reduce) {
-        .tab-view {
+        .tab-view > :global(*) {
             animation: none;
         }
     }
