@@ -106,7 +106,7 @@ import SectionHeading from "@components/SectionHeading.astro";
             border-color: var(--color-accent-light);
         }
         &.active {
-            border-color: var(--color-accent-light);
+            border-color: var(--color-highlight);
             opacity: 1;
         }
     }
@@ -124,6 +124,9 @@ import SectionHeading from "@components/SectionHeading.astro";
         padding: 2rem;
         color: var(--color-bg);
         height: 100%;
+    }
+
+    .tab-view > :global(*) {
         animation: tab-fade-in 0.35s ease-out;
     }
 
@@ -134,7 +137,7 @@ import SectionHeading from "@components/SectionHeading.astro";
     }
 
     @media (prefers-reduced-motion: reduce) {
-        .tab-view {
+        .tab-view > :global(*) {
             animation: none;
         }
     }
@@ -172,11 +175,11 @@ import SectionHeading from "@components/SectionHeading.astro";
         min-width: 12rem;
         margin-top: 2rem;
         color: var(--color-accent-dim);
-        background-color: var(--color-bg);
+        background-color: var(--color-highlight);
     }
 
     .tab-content :global(.button--primary:hover) {
-        background-color: var(--color-accent-light);
+        background-color: var(--color-bg);
     }
 
     .image-wrapper {

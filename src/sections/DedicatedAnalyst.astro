@@ -33,19 +33,19 @@ import img from '@assets/analyst.webp';
         background:
             radial-gradient(
                 ellipse at 78% 45%,
-                rgb(53 230 224 / 35%) 0%,
+                rgb(var(--color-highlight-rgb) / 22%) 0%,
                 transparent 35%
             ),
             radial-gradient(
                 ellipse at 15% 0%,
-                rgb(0 190 181 / 70%) 0%,
+                rgb(var(--color-accent-rgb) / 70%) 0%,
                 transparent 55%
             ),
             linear-gradient(
                 120deg,
-                #079c98 0%,
-                #087c78 55%,
-                #073f3e 100%
+                var(--color-accent) 0%,
+                var(--color-accent-strong) 55%,
+                var(--color-accent-dim) 100%
             );
     }
     .root::before {

@@ -208,7 +208,7 @@ const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
         position: absolute;
         top: 16px;
         left: 16px;
-        background: #fff;
+        background: var(--color-bg);
         color: var(--color-accent-dim);
         padding: 6px 14px;
         border-radius: 999px;
@@ -224,6 +224,9 @@ const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
         font-size: 28px;
         line-height: 1.2;
         margin: 0 0 12px;
+        text-decoration: underline 1px transparent;
+        text-underline-offset: 0.2em;
+        transition: text-decoration-color 0.3s linear;
     }
 
     .card-description {
@@ -233,8 +236,9 @@ const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
         margin: 0 0 12px;
     }
 
-    .card:hover .card-title {
-        text-decoration: underline;
+    .card-link:hover .card-title,
+    .card-link:focus-visible .card-title {
+        text-decoration-color: currentColor;
     }
 
     @media (max-width: 500px) {
